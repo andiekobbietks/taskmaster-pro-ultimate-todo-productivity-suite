@@ -332,6 +332,19 @@ Portfolio readiness and dispute protection. Hackathon terms change, deadlines sl
 
 ## [Unreleased]
 
+### Post-v1.5.0 updates (3 December 2026)
+
+- **Security and access:** the Worker now protects production API routes with the configured bearer-token gate and browser sessions use short-lived HttpOnly cookies. Production configuration is expected to fail closed when required secrets are absent.
+- **Recovery integrity:** checkpoint restore validates the expected database shape and replaces application tables transactionally. Diagnostics, audit history, rate-limit counters and the checkpoint catalogue remain outside the restore boundary.
+- **Query correctness:** todo tag matching is exact and literal search input is escaped so SQL LIKE wildcard characters do not silently broaden a search. Regression tests cover the corrected behaviour.
+- **Browser/test reliability:** the Yahoo connection assertion is scoped to its disclosure panel, and the local WACZ dry-run path works without an external API endpoint.
+- **Portfolio and product evidence:** the README now includes application captures, interaction examples and pattern lineage, with separate design-rationale, UX-research and case-study documents. These documents explicitly distinguish implementation evidence from participant research that has not yet been conducted.
+- **Platform provenance:** the compatibility audit records AK Build source-defined limits and explains why historical quota compliance cannot be certified without the original session telemetry.
+
+This is an unreleased source summary, not a published version. The next tag remains gated on refreshed feature/architecture inventories, an accurate SBOM, aligned version metadata, regenerated readiness artefacts and successful release CI.
+
+---
+
 ### Added
 
 - Continuous integration workflow (bundle check, docs-sync gate, seed-fixture

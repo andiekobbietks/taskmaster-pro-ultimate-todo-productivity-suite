@@ -6,7 +6,7 @@
 
 My contribution is in how I combine and adapt established interaction patterns for the specific workflow TaskMaster Pro supports. The project uses familiar patterns for recognising incoming information, inspecting it, selecting what needs action, and turning that information into work without losing context.
 
-**Research and portfolio documentation:** [UX_RESEARCH_PLAN.md](docs/UX_RESEARCH_PLAN.md) · [Interaction Design Rationale](docs/DESIGN_RATIONALE.md) · [Portfolio Case Study](docs/CASE_STUDY.md)
+**Research and portfolio documentation:** [UX_RESEARCH_PLAN.md](docs/UX_RESEARCH_PLAN.md) · [Interaction Design Rationale](docs/DESIGN_RATIONALE.md) · [Portfolio Case Study](docs/CASE_STUDY.md) · [Release and AK Build Compatibility Audit](docs/RELEASE_AND_AKBUILD_COMPATIBILITY.md)
 
 ![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-F38020?style=flat-square&logo=cloudflare&logoColor=white)
 ![Hono](https://img.shields.io/badge/Hono-4.6-000000?style=flat-square)

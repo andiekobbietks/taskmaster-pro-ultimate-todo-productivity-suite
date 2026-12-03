@@ -98,6 +98,10 @@ These are **component-level samples**, not additional full-page application capt
 
 I have documented the reasoning behind these choices, including the user problem each pattern addresses, implementation decisions, trade-offs, responsive behaviour and accessibility considerations. See [Interaction Design Rationale](docs/DESIGN_RATIONALE.md) for the fuller record.
 
+### Portfolio case study
+
+I have also brought the product story together in a [portfolio case study](docs/CASE_STUDY.md), covering the AK Build origin, product hypothesis, interaction-design decisions, engineering context and the research still needed. It distinguishes repository and implementation evidence from findings that can only come from actual users.
+
 ### UX research and case-study framework
 
 The product's origin and Git history provide provenance for how TaskMaster Pro began inside AK Build. They do not establish user needs or prove that the interface is usable. I have therefore separated the evidence already available from the research still required.

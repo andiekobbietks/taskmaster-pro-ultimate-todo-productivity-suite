@@ -64,6 +64,21 @@ Three facts from the local PC support the description:
 
 None of these is a marketing quote on its own. Together they form the strongest line of evidence available from local git history: TaskMaster Pro is the first concrete app generated inside the AK Build workspace, so it is treated as the first reference project.
 
+## Product screenshots
+
+The following screens are captured from the running application using the repository's
+deterministic demo API data. They show the main user journeys rather than isolated
+UI components.
+
+| Today — daily execution | Hackathons — opportunities and deadlines |
+|---|---|
+| <img src="docs/samples/views/today.png" alt="TaskMaster Pro Today dashboard showing the daily digest and priorities" width="480"> | <img src="docs/samples/views/hackathons.png" alt="TaskMaster Pro Hackathons tracker showing tracked competitions and deadlines" width="480"> |
+| **Inbox — incoming messages and triage** | **Settings — profile and integrations** |
+| <img src="docs/samples/views/inbox.png" alt="TaskMaster Pro inbox with message list and detail panel" width="480"> | <img src="docs/samples/views/settings.png" alt="TaskMaster Pro settings screen with configuration tabs" width="480"> |
+
+These are real application captures stored in [docs/samples/views/](docs/samples/views/).
+The capture workflow is documented in [scripts/capture-views.py](scripts/capture-views.py).
+
 ## What it does
 
 - **Tasks** with priority, due dates, tags, notes, and sub-tasks

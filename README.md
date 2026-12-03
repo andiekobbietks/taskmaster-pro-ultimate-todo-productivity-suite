@@ -98,6 +98,16 @@ These are **component-level samples**, not additional full-page application capt
 
 I have documented the reasoning behind these choices, including the user problem each pattern addresses, implementation decisions, trade-offs, responsive behaviour and accessibility considerations. See [Interaction Design Rationale](docs/DESIGN_RATIONALE.md) for the fuller record.
 
+### UX research and case-study framework
+
+The product's origin and Git history provide provenance for how TaskMaster Pro began inside AK Build. They do not establish user needs or prove that the interface is usable. I have therefore separated the evidence already available from the research still required.
+
+The [UX Research Plan and Case Study Framework](docs/UX_RESEARCH_PLAN.md) sets out the product hypothesis, intended participant groups, research objectives, interview and usability-testing methods, research questions, consent and data-handling considerations, and how findings should map back to the six interaction patterns.
+
+**Evidence status:** this is a proposed research plan, not a report of completed participant research. The repository currently demonstrates the implemented product, its interaction patterns, design rationale and development provenance. User needs, usability outcomes and accessibility findings must be established through research and testing before they are presented as findings.
+
+The case-study framing is **AI-assisted product development with traceable provenance, followed by human product direction, engineering and design iteration**. The commit history supports the development-origin story; it does not prove that an AI agent independently conceived every later feature or that users validated the resulting experience.
+
 ### Where these interaction patterns came from
 
 I did not invent these interaction patterns, and I do not want to imply that a familiar interface convention has one identifiable inventor when its history is broader. I use them because they solve recurring problems in information-heavy applications. The notes below distinguish documented early examples, people who named or developed a pattern, and later work that helped establish current practice.

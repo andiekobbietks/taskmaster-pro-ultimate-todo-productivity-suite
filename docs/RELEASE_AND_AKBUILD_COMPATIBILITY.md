@@ -18,7 +18,7 @@ The latest main-branch CI run inspected for this audit is [run #47167587291](htt
 | Main vs v1.5.0 | 17 commits ahead, 0 behind | Unreleased work exists |
 | `package.json` version | 1.5.0 | Needs alignment before next release |
 | `/health` version | Hard-coded 1.5.0 | Needs alignment before next release |
-| Changelog | Latest section 1.5.0 | No section covering the 15 later commits |
+| Changelog | An `[Unreleased]` section is present and now includes the post-v1.5.0 changes reviewed here | Versioned release notes still required before tagging |
 | Release workflow | Publishes on `v*` tag using matching CHANGELOG section | Automation exists, but does not create a release until a tag is pushed |
 | Latest inspected CI | Run #47167587291: all 5 jobs successful | Main passes configured CI |
 

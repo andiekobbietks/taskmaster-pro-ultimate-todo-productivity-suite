@@ -79,6 +79,22 @@ UI components.
 These are real application captures stored in [docs/samples/views/](docs/samples/views/).
 The capture workflow is documented in [scripts/capture-views.py](scripts/capture-views.py).
 
+
+### Interaction details
+
+The full-screen views show where the work happens. These smaller captures zoom in on the moments where the interface helps someone make a decision, process incoming information, or recover from an empty or loading state. They are rendered from the same components used by the app, through the lightweight [component storybook](src/storybook.jsx).
+
+| Interaction | What is happening, and why it matters |
+|---|---|
+| **Inbox row — recognise the message**<br><img src="docs/samples/08-email-list-row.png" alt="Email list rows showing sender, subject, platform and linked competition context" width="520"> | A user scans incoming organiser mail and can quickly recognise its source, subject and related competition without opening every message. The unmatched example also makes it clear when a message has not been confidently linked. |
+| **Bulk selection — process a batch**<br><img src="docs/samples/09-email-list-row-with-selection.png" alt="Inbox rows with selection checkboxes for bulk processing" width="520"> | When several messages need the same treatment, selection lets the user act on a batch rather than repeat the same action one row at a time. Selecting a row is deliberately separate from opening it. |
+| **Message detail — inspect the evidence**<br><img src="docs/samples/10-email-detail-panel.png" alt="Email detail panel showing sender, message content and attachments" width="520"> | Open a message when the subject alone is not enough. The detail view brings the sender, body and attachments together so a user can verify a deadline change or submission instruction before acting. |
+| **Inbox split view — keep context while reading**<br><img src="docs/samples/11-inbox-split-view.png" alt="Inbox split view with message list beside the selected message" width="520"> | The list remains visible beside the selected message. This helps users move through a stream of organiser updates without losing their place or repeatedly navigating back and forth. |
+| **Loading state — understand that work is in progress**<br><img src="docs/samples/12-inbox-skeleton.png" alt="Inbox skeleton loading state while messages are being retrieved" width="520"> | The skeleton gives the inbox a recognisable shape while data is loading. It communicates that content is on its way instead of leaving the user with a blank panel and no feedback. |
+| **Create task dialog — capture an action at the point of need**<br><img src="docs/samples/07-modal-open.png" alt="Create task modal with title field and create or cancel actions" width="520"> | When a user decides something needs doing, the focused dialog captures the task without taking them away from the current workflow. The explicit Cancel and Create actions make the next step clear. |
+
+These are **component-level samples**, not additional full-page application captures. They are kept separate from the product-view gallery above so readers can distinguish the overall workflow from the reusable interface states that support it.
+
 ## What it does
 
 - **Tasks** with priority, due dates, tags, notes, and sub-tasks

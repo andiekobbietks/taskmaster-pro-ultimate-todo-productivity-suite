@@ -94,6 +94,10 @@ The full-screen views show where the work happens. These smaller captures zoom i
 
 These are **component-level samples**, not additional full-page application captures. They are kept separate from the product-view gallery above so readers can distinguish the overall workflow from the reusable interface states that support it.
 
+### Design rationale
+
+I have documented the reasoning behind these choices, including the user problem each pattern addresses, implementation decisions, trade-offs, responsive behaviour and accessibility considerations. See [Interaction Design Rationale](docs/DESIGN_RATIONALE.md) for the fuller record.
+
 ### Where these interaction patterns came from
 
 I did not invent these interaction patterns, and I do not want to imply that a familiar interface convention has one identifiable inventor when its history is broader. I use them because they solve recurring problems in information-heavy applications. The notes below distinguish documented early examples, people who named or developed a pattern, and later work that helped establish current practice.

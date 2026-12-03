@@ -16,6 +16,9 @@ My contribution is in how I combine and adapt established interaction patterns f
 [![Latest release](https://img.shields.io/github/v/release/andiekobbietks/taskmaster-pro-ultimate-todo-productivity-suite?sort=semver)](https://github.com/andiekobbietks/taskmaster-pro-ultimate-todo-productivity-suite/releases)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/andiekobbietks/taskmaster-pro-ultimate-todo-productivity-suite/blob/main/LICENSE)
 
+
+> **Release status (3 December 2026):** the latest published release is [v1.5.0](https://github.com/andiekobbietks/taskmaster-pro-ultimate-todo-productivity-suite/releases/tag/v1.5.0). The `main` branch contains 17 commits beyond that tag, including authentication/session, checkpoint-recovery and todo-filter changes. Those changes are recorded under [Unreleased](CHANGELOG.md); they are not represented by the v1.5.0 release badge. See the [release and AK Build compatibility audit](docs/RELEASE_AND_AKBUILD_COMPATIBILITY.md) for current evidence and release gates.
+
 ## What this is, in plain terms
 
 TaskMaster Pro is a to-do and productivity app that runs in a browser, saves state on the server, and works on a phone or laptop without an install. It handles tasks, lists, priorities, due dates, tags, pinned items, a per-task focus timer, search, a weekly dashboard, hackathon deadline tracking, email digests, web push reminders, and a small diagnostics/checkpoint CLI.

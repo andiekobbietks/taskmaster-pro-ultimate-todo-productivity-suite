@@ -1,30 +1,30 @@
 # Release and AK Build Compatibility Audit
 
 **Audit date:** 2026-12-03  
-**Repository reviewed:** `main`  
+**Repository reviewed:** `main` at `ece9e8c50c1a08995e58abb9fa3a1218625f3784`  
 **Upstream platform reviewed:** private `andiekobbietks/ak-build`, branch `ak-build-local`
 
 ## Executive result
 
-TaskMaster Pro's latest published GitHub release is **v1.5.0 (2026-11-05)**. The current `main` branch is **15 commits ahead** of the v1.5.0 tag and has no commits behind it. The current package version and the public `/health` response still report `1.5.0`. Therefore, the published release is not yet current with the repository.
+TaskMaster Pro's latest published GitHub release is **v1.5.0 (2026-11-05)**. The current `main` branch is **17 commits ahead** of the v1.5.0 tag and **0 commits behind** it. The current package version and the public `/health` response still report `1.5.0`. Therefore, the published release is not yet current with the repository.
 
-The latest main-branch CI run inspected for this audit completed successfully. All five jobs passed: Worker bundle, documentation drift, seed validation, API/regression tests and browser/WACZ tests. This is strong evidence that the current source builds and its configured automated checks pass. It is not a production deployment test, and it does not by itself justify claiming every AK Build runtime constraint was exercised.
+The latest main-branch CI run inspected for this audit is [run #47167587291](https://github.com/andiekobbietks/taskmaster-pro-ultimate-todo-productivity-suite/actions/runs/47167587291), on commit `ece9e8c50c1a08995e58abb9fa3a1218625f3784`. It completed successfully with all five jobs passing: Worker bundles, documentation drift, seed validation, API/regression tests and browser/WACZ tests. The preceding run #47167568546 was cancelled by the concurrency policy; it was not a failed test result. This is strong evidence that the current source builds and its configured automated checks pass. It is not a production deployment test, and it does not by itself justify claiming every AK Build runtime constraint was exercised.
 
 ## 1. Release status
 
 | Check | Observed state | Assessment |
 |---|---|---|
 | Latest published release | v1.5.0, 5 November 2026 | Behind main |
-| Main vs v1.5.0 | 15 commits ahead, 0 behind | Unreleased work exists |
+| Main vs v1.5.0 | 17 commits ahead, 0 behind | Unreleased work exists |
 | `package.json` version | 1.5.0 | Needs alignment before next release |
 | `/health` version | Hard-coded 1.5.0 | Needs alignment before next release |
-| Changelog | Latest section 1.5.0 | No section covering the 15 later commits |
+| Changelog | An `[Unreleased]` section is present and now includes the post-v1.5.0 changes reviewed here | Versioned release notes still required before tagging |
 | Release workflow | Publishes on `v*` tag using matching CHANGELOG section | Automation exists, but does not create a release until a tag is pushed |
-| Latest inspected CI | All 5 jobs successful | Main passes configured CI |
+| Latest inspected CI | Run #47167587291: all 5 jobs successful | Main passes configured CI |
 
-The 15 commits since v1.5.0 include authentication/session work, checkpoint recovery changes and tests, todo query/filter changes, capture URL hardening, OpenAPI updates, documentation and the UX case-study material. These changes need a reviewed changelog entry and a deliberate semantic-version decision before a new tag is created.
+The 17 commits since v1.5.0 contain three application/test change groups and fourteen documentation/repository-presentation commits. The application changes cover exact tag and literal search filtering, production API authentication and browser sessions, and complete atomic checkpoint recovery. The remaining commits add and link application screenshots, interaction-pattern lineage, design rationale, UX research planning, a portfolio case study and this compatibility audit. The count comes from the GitHub comparison; documentation commits are not additional runtime features.
 
-**Release decision:** do not represent v1.5.0 as the current state of main. A next release should be prepared only after version strings, generated readiness/SBOM artefacts, changelog notes and release CI have been brought into agreement. This audit does not claim that a new release has been published.
+**Release decision:** v1.5.0 remains the latest published release. The README release badge correctly identifies the latest published tag, not the current main-branch source. A new release is deliberately not claimed. Before creating the next tag, review and refresh the feature/architecture inventories and SBOM against current source, align version metadata, regenerate readiness outputs, and run CI on the final release commit.
 
 ## 2. AK Build constraints derived from its source
 
@@ -69,7 +69,7 @@ The answer depends on which limit is meant:
 
 ### Limits that cannot be retrospectively certified from Git alone
 
-The current code cannot prove that the original AK Build session stayed below the 200-message inference cap, the configured tool-call depth, or the daily weighted LLM credit budget. Those are runtime/session measurements. A Git commit records the resulting files, not the full model request history, rate-limit bucket state or tool-call trace.
+The repository does not preserve the original AK Build generation transcript or all inference telemetry. It therefore cannot prove that the original session stayed below the 200-message inference cap, configured tool-call depth, or daily weighted LLM-credit budget. Those are runtime/session measurements. A Git commit records the resulting files, not the full model request history, rate-limit bucket state or tool-call trace.
 
 Likewise, the three-apps-per-day quota is a limit on creating applications through the AK Build agent endpoint. It is not a limit on the number of features or files inside one generated application, and it does not constrain TaskMaster Pro after it has been created.
 
@@ -85,22 +85,25 @@ The TaskMaster Worker currently defines its own API limiter as 100 requests per 
 
 The app also uses Cloudflare Durable Objects with SQLite. The successful CI dry-run confirms bundling against the checked-in Worker configuration; it does not validate production account quotas, Durable Object throughput under load, storage growth or external mail-provider availability.
 
-## 5. Recommended release gates
+## 5. Release gates
 
 Before publishing the next version:
 
-1. Add a changelog section covering all user-visible and operational changes since v1.5.0.
-2. Align `package.json`, the `/health` version and generated readiness/SBOM version metadata.
-3. Regenerate readiness artefacts using the repository's documented generator, then ensure the docs-drift CI job passes.
-4. Run the complete CI workflow on the release commit.
-5. Create the matching `vX.Y.Z` tag only after the changelog extractor can resolve that version.
-6. Verify the resulting GitHub Release notes, tag target and source archive.
+1. Review and refresh `docs/features.json` and `docs/architecture.json` against current implementation, including authentication/session, todo filtering and checkpoint restore.
+2. Reconcile `docs/sbom.cyclonedx.json` with the actual dependency manifest and lockfile policy. Do not describe a manually reviewed inventory as generated or integrity-pinned unless evidence supports that claim.
+3. Align `package.json`, the `/health` version, OpenAPI metadata, the site package version and readiness/SBOM version fields.
+4. Regenerate `docs/readiness.json` and `docs/READINESS.md` with `node docs/scripts/readiness.mjs`, then verify the docs-drift CI job.
+5. Convert the reviewed `[Unreleased]` section in `CHANGELOG.md` into a dated version section.
+6. Run the complete CI workflow on the exact release commit.
+7. Create the matching `vX.Y.Z` tag only after the changelog extractor resolves that version.
+8. Verify the GitHub Release notes, tag target, source archive and README release badge.
 
 ## 6. Evidence links
 
 - [TaskMaster Pro releases](https://github.com/andiekobbietks/taskmaster-pro-ultimate-todo-productivity-suite/releases)
 - [TaskMaster Pro v1.5.0](https://github.com/andiekobbietks/taskmaster-pro-ultimate-todo-productivity-suite/releases/tag/v1.5.0)
-- [Latest inspected TaskMaster CI run](https://github.com/andiekobbietks/taskmaster-pro-ultimate-todo-productivity-suite/actions/runs/47166836620)
+- [Latest main CI run #47167587291](https://github.com/andiekobbietks/taskmaster-pro-ultimate-todo-productivity-suite/actions/runs/47167587291)
+- [v1.5.0 to main commit comparison](https://github.com/andiekobbietks/taskmaster-pro-ultimate-todo-productivity-suite/compare/v1.5.0...main)
 - [AK Build limits constants](https://github.com/andiekobbietks/ak-build/blob/ak-build-local/shared/constants/limits.ts)
 - [AK Build rate-limit configuration](https://github.com/andiekobbietks/ak-build/blob/ak-build-local/worker/services/rate-limit/config.ts)
 - [AK Build rate-limit tests](https://github.com/andiekobbietks/ak-build/blob/ak-build-local/worker/services/rate-limit/rateLimits.test.ts)

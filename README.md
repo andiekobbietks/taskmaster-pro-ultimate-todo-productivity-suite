@@ -54,15 +54,15 @@ feat: add gated large-change workflow, project instructions, and skills
 
 The SDK that drives the workspace is **`@cf-vibesdk/sdk`**. Its README in the AK Build workspace documents the `AgenticClient`, `BuildSession`, phase-based builds (`wait.deployable()`), file listings, and deployment waits. The provisioner README confirms the SDK already drives the running platform over HTTP and WebSocket.
 
-### Why "first reference project"
+### Why I call this my first reference project
 
-Three facts from the local PC support the description:
+I call TaskMaster Pro the first reference project for AK Build because the local development history gives me a clear trail from the platform to a working application.
 
-1. **Agent authorship.** No earlier application repository found in the local `.git` scan contains the `Agent <agent@vibesdk.local>` authorship that starts TaskMaster Pro. The two commits above are the earliest platform-generated application code present.
-2. **Timeline.** The AK Build identity (`AK Build Dev <dev@akbuild.local>`) first appears on 2026-09-25, and TaskMaster Pro was initialized by the agent on 2026-09-27 — two days later.
-3. **Workspace listing.** A saved AK Build session snapshot shows “TaskMaster Pro - Ultimate T…” listed as a private app in the AK Build UI at `localhost:5173`.
+1. **The agent started the application.** I checked the local `.git` history across my application repositories. I did not find an earlier application repository with the `Agent <agent@vibesdk.local>` authorship that appears in TaskMaster Pro's first two commits. Those are the earliest platform-generated application commits I found in that scan.
+2. **The dates line up.** The AK Build identity (`AK Build Dev <dev@akbuild.local>`) first appears in the VibeSDK history on **25 September 2026**. The agent initialised TaskMaster Pro on **27 September 2026**, two days later.
+3. **I can trace it back to the workspace.** A saved AK Build session snapshot on my local PC shows “TaskMaster Pro - Ultimate T…” listed as a private app in the AK Build interface at `localhost:5173`.
 
-None of these is a marketing quote on its own. Together they form the strongest line of evidence available from local git history: TaskMaster Pro is the first concrete app generated inside the AK Build workspace, so it is treated as the first reference project.
+Taken together, these are the strongest pieces of evidence I have for the project's place in the AK Build timeline. That is why I describe TaskMaster Pro as my first concrete reference project: it gives me a real application through which to demonstrate what the workspace can generate, run and evolve.
 
 ## Product screenshots
 

@@ -2,6 +2,12 @@
 
 > The first concrete reference project produced by **AK Build** and the **`@cf-vibesdk/sdk`** — a deployable, full-stack app that started from a plain-language prompt and was shaped by an AI agent inside the AK Build workspace.
 
+## Interaction design contribution
+
+My contribution is in how I combine and adapt established interaction patterns for the specific workflow TaskMaster Pro supports. The project uses familiar patterns for recognising incoming information, inspecting it, selecting what needs action, and turning that information into work without losing context.
+
+**Research and portfolio documentation:** [UX_RESEARCH_PLAN.md](docs/UX_RESEARCH_PLAN.md) · [Interaction Design Rationale](docs/DESIGN_RATIONALE.md) · [Portfolio Case Study](docs/CASE_STUDY.md)
+
 ![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-F38020?style=flat-square&logo=cloudflare&logoColor=white)
 ![Hono](https://img.shields.io/badge/Hono-4.6-000000?style=flat-square)
 ![TypeScript](https://img.shields.io/badge/TypeScript-ESM-3178C6?style=flat-square&logo=typescript&logoColor=white)
@@ -128,7 +134,7 @@ I did not invent these interaction patterns, and I do not want to imply that a f
 
 - **Create-task dialog — the evolution of graphical dialogs and focused forms.** The modal dialog is part of the early graphical-interface vocabulary developed through research at Xerox PARC and brought into a commercial system by the Xerox Star team. The Star's designers included David Canfield Smith, Charles Irby, Bill Verplank and others; it would be misleading to credit one person with inventing the modern task dialog. My version applies that established convention to a narrow job: capture a task, make the available actions explicit, and return the user to the workflow. See the [Xerox Star retrospective](https://www.cs.umd.edu/~bederson/classes/hci/handouts/10%20-%20johnson%20-%20xerox%20star.pdf) and [IEEE Spectrum's history of the graphical interface](https://spectrum.ieee.org/graphical-user-interface).
 
-The common thread is not visual novelty for its own sake. It is continuity: help someone recognise incoming information, inspect it, select what needs action, and turn that information into work without losing their place. My contribution is in how I combine and adapt these established patterns for the specific workflow TaskMaster Pro supports.
+The common thread is not visual novelty for its own sake. It is continuity: help someone recognise incoming information, inspect it, select what needs action, and turn that information into work without losing their place.
 
 ## What it does
 

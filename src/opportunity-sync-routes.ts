@@ -64,6 +64,8 @@ export function registerOpportunitySyncRoutes(
       sources: [
         { id: "devpost", mode: "automated", cadence: "hourly", caveat: "Uses an undocumented Devpost listing endpoint; upstream changes are recorded as degraded." },
         { id: "mlh", mode: "automated", cadence: "hourly", caveat: "Reads MLH season pages for the current and next calendar year." },
+        { id: "aws-builder-center", mode: "manual", cadence: "operator-review", caveat: "Use official AWS Builder Center listings and verify each competition's rules; no stable public feed is configured." },
+        { id: "kiro", mode: "devpost-plus-manual", cadence: "hourly-plus-review", caveat: "Kiro-tagged Devpost listings can be discovered through Devpost; standalone Kiro announcements require manual capture." },
         { id: "hackerearth", mode: "manual", cadence: "unsupported", caveat: "No stable public listing feed has been established; not represented as monitored." },
       ],
       runs,

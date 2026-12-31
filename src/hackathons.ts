@@ -153,14 +153,28 @@ export function evaluateEligibility(
   if (["citizenship", "residency", "any"].includes(type)) {
     const allowedCitizenships = new Set(rules.citizenships || []);
     const allowedResidencies = new Set(rules.residencies || []);
+    const meaningfulRegions = (rules.regions || []).filter((region) => region !== "Global");
+    if (
+      allowedCitizenships.size === 0 &&
+      allowedResidencies.size === 0 &&
+      meaningfulRegions.length === 0
+    ) {
+      reviewRequired = true;
+      reasons.push("No usable citizenship, residency or regional eligibility rules were supplied; manual verification required");
+    }
     // Expand regions into country codes
     const regionCountries = new Set<string>();
     for (const region of (rules.regions || [])) {
       const countries = REGIONS[region];
       if (countries && countries.length > 0) {
         countries.forEach(c => regionCountries.add(c));
-      } else if (region === "Global") {
-        // Global means no restriction
+      } else if (
+        region === "Global" &&
+        allowedCitizenships.size === 0 &&
+        allowedResidencies.size === 0
+      ) {
+        // Global is a no-restriction signal only when no explicit
+        // citizenship/residency restriction was supplied.
         regionCountries.clear();
         regionCountries.add("*");
       }

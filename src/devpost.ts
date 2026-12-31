@@ -324,7 +324,7 @@ export async function ingestDevpost(
   // Only reconcile disappeared records after a complete, successful snapshot.
   // If pagination fails or the page cap is reached with full pages, retain
   // existing records rather than falsely closing opportunities.
-  if (endpointOk && completeSnapshot) {
+  if (endpointOk && completeSnapshot && rawBatch.length > 0) {
     const existingRows = sql.exec(
       "SELECT id, notes FROM hackathons WHERE platform = 'devpost' AND status = 'open'"
     ).toArray();

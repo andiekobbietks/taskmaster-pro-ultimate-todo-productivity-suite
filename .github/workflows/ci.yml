@@ -129,6 +129,9 @@ jobs:
       - name: Run route regression tests
         run: node --experimental-strip-types scripts/test-bugfixes.mjs
 
+      - name: Run opportunity sync and eligibility tests
+        run: node --experimental-strip-types scripts/test-opportunity-sync.mjs
+
       - name: Run checkpoint recovery tests
         run: node --experimental-strip-types scripts/test-checkpoints.mjs
 

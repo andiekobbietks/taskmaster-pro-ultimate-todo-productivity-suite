@@ -237,6 +237,9 @@ export async function ingestDevpost(
   let endpointOk = true;
   const problems: string[] = [];
   let pagesUsed = 0;
+  let completeSnapshot = false;
+  let reconciledClosed = 0;
+  const seenIds = new Set<string>();
   const rawBatch: any[] = [];
   const mappedBatch: Array<{ start_date: string | null; end_date: string | null; prize: string }> = [];
 
@@ -250,6 +253,7 @@ export async function ingestDevpost(
     }
     const items = pageData.items;
     rawBatch.push(...pageData.raw);
+    if (items.length < 40) completeSnapshot = true;
     if (items.length === 0) break;
     for (const h of items) {
       if (!h.url || !h.title) continue;
@@ -258,6 +262,7 @@ export async function ingestDevpost(
         Number.isFinite(h.id) && h.id
           ? "hack-devpost-" + h.id
           : "hack-devpost-url-" + Math.abs(h.url.split("").reduce((a: number, ch: string) => (a * 31 + ch.charCodeAt(0)) | 0, 7));
+      seenIds.add(id);
       const dates = parseSubmissionPeriod(h.submission_period_dates);
       mappedBatch.push({ start_date: dates.start, end_date: dates.end, prize: h.prize_amount });
       const existing = sql
@@ -316,6 +321,26 @@ export async function ingestDevpost(
     if (fetched >= 0 && items.length < 40) break; // short page = last page
   }
 
+  // Only reconcile disappeared records after a complete, successful snapshot.
+  // If pagination fails or the page cap is reached with full pages, retain
+  // existing records rather than falsely closing opportunities.
+  if (endpointOk && completeSnapshot && rawBatch.length > 0) {
+    const existingRows = sql.exec(
+      "SELECT id, notes FROM hackathons WHERE platform = 'devpost' AND status = 'open'"
+    ).toArray();
+    for (const row of existingRows) {
+      let source = "";
+      try { source = String(JSON.parse(row.notes || "{}").source || ""); } catch {}
+      if (source === "devpost-api" && !seenIds.has(String(row.id))) {
+        sql.exec(
+          "UPDATE hackathons SET status = 'closed', updated_at = ? WHERE id = ?",
+          Date.now(), row.id
+        ).toArray();
+        reconciledClosed++;
+      }
+    }
+  }
+
   const drift = detectDevpostDrift(rawBatch, mappedBatch);
   if (drift) {
     try {
@@ -339,5 +364,6 @@ export async function ingestDevpost(
     updated,
     pages: pagesUsed,
     endpoint_ok: problems.length === 0,
+    reconciled_closed: reconciledClosed,
   };
 }

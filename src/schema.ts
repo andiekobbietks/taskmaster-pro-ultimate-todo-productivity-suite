@@ -166,6 +166,24 @@ export const SCHEMA: string[] = [
     message TEXT NOT NULL,
     payload TEXT DEFAULT '{}'
     )`,
+  `CREATE TABLE IF NOT EXISTS source_sync_runs (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    source TEXT NOT NULL,
+    status TEXT NOT NULL,
+    fetched INTEGER NOT NULL DEFAULT 0,
+    imported INTEGER NOT NULL DEFAULT 0,
+    updated INTEGER NOT NULL DEFAULT 0,
+    started_at INTEGER NOT NULL,
+    finished_at INTEGER NOT NULL,
+    error TEXT DEFAULT '',
+    details_json TEXT DEFAULT '{}'
+    )`,
+  `CREATE INDEX IF NOT EXISTS idx_source_sync_runs_source_finished
+    ON source_sync_runs(source, finished_at DESC)`,
+  `CREATE TABLE IF NOT EXISTS opportunity_sync_locks (
+    lock_id TEXT PRIMARY KEY,
+    locked_at INTEGER NOT NULL
+    )`,
   `CREATE TABLE IF NOT EXISTS audit_log (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     ts INTEGER NOT NULL,

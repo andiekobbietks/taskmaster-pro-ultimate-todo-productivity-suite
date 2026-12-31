@@ -389,6 +389,21 @@ paths:
       requestBody: { content: { application/json: { schema: { type: object } } } }
       responses: { "200": { description: Import result }, "502": { description: Upstream failure } }
 
+  /opportunities/sources:
+    get:
+      summary: Get competition source coverage and recent sync history
+      responses:
+        "200": { description: Source catalogue and latest 50 sync attempts }
+
+  /opportunities/sync:
+    post:
+      summary: Trigger a federated competition source refresh
+      description: Runs Devpost and current/next MLH season imports with a durable overlap lock. Partial source failures are persisted and returned as HTTP 207.
+      responses:
+        "200": { description: All configured automated sources completed }
+        "207": { description: One or more sources failed or degraded }
+        "409": { description: Another sync is already running }
+
   /hackerearth/import:
     get:
       summary: HackerEarth import status

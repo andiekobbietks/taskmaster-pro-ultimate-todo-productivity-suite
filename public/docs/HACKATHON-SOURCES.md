@@ -130,3 +130,26 @@ capture work against the platforms that matter.
 `scripts/sync-hackathons.mjs` still has all three sources set to
 `enabled: false`. Nothing above changes that — it changes what it should
 be pointed at.
+
+
+## Current automated source monitoring
+
+The hourly Worker cron now calls `POST /api/opportunities/sync`. This
+orchestrator refreshes Devpost (up to eight pages) and the current plus next
+MLH season. Each source result is persisted in `source_sync_runs`; inspect
+`GET /api/opportunities/sources` for recent attempts and source coverage.
+
+The same orchestrator is used by `npm run sync:opportunities -- --api <base-url>`.
+A durable lock prevents overlapping runs. Partial source failures return HTTP
+207 and remain visible in the source history.
+
+Devpost records are marked closed only after a successful, complete,
+non-empty snapshot. Failed, empty or truncated responses do not close missing
+records. Invite-only, unclassified and incomplete eligibility rules are
+returned as `needs_review`, never silently labelled eligible.
+
+AWS Builder Center and standalone Kiro announcements remain manual/operator
+reviewed until a stable public feed is established. HackerEarth remains
+unsupported as an automated source. See
+[Opportunity Intelligence](OPPORTUNITY-INTELLIGENCE.md) for the full operating
+model and known coverage limits.

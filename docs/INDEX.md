@@ -15,6 +15,10 @@ This is the readable entry point for the product. The frontend (`public/index.ht
 - **Design**: 12 pt body, 1.5 lh, page breaks, clickable TOC, hyperlinks on non-obvious terms; `TaskMaster_Pro_Design_System_Handbook.pdf` (23 pp, 1,534,577 bytes); Storybook 11 stories / 11 pixel samples.
 - **Handbook (API-embedding)**: Markdown only — no PDF exists yet (`C:\Users\Admin\...taskmaster-pro\docs/`).
 
+## Opportunity intelligence
+
+- **Competition source monitoring, sync health and eligibility states?** See `OPPORTUNITY-INTELLIGENCE.md` and `HACKATHON-SOURCES.md`.
+
 ## Where to look, by question
 
 - **Journey broken?** `scripts/dev-server.mjs` (proxy, 8080) + `npm run dev` (8787). Root cause verified: `python -m http.server` (PID 6272) has no POST handler → `501 Unsupported method`. Fix confirmed.

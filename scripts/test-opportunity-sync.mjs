@@ -83,6 +83,20 @@ const restricted = evaluateEligibility(
 assert.equal(restricted.eligible, false);
 assert.equal(restricted.status, "ineligible");
 
+const conflictingGlobal = evaluateEligibility(
+  { eligibility_type: "citizenship", citizenships: ["US"], regions: ["Global"] },
+  DEFAULT_PROFILE
+);
+assert.equal(conflictingGlobal.eligible, false);
+assert.equal(conflictingGlobal.status, "ineligible");
+
+const incompleteRestriction = evaluateEligibility(
+  { eligibility_type: "citizenship", regions: ["Global"] },
+  DEFAULT_PROFILE
+);
+assert.equal(incompleteRestriction.eligible, false);
+assert.equal(incompleteRestriction.status, "needs_review");
+
 
 const staleId = "hack-devpost-stale";
 sql.exec(

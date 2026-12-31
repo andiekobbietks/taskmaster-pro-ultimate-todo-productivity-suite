@@ -22,9 +22,10 @@ operator-triggered refreshes.
 | MLH | Imports current and next UTC calendar-year season pages | Parses embedded page data, not a documented API. |
 | Kiro | Discovers Kiro-tagged events if they appear on Devpost | Standalone announcements need manual capture. |
 
-Devpost records are marked closed only after a successful, complete listing
-snapshot. A failed request or a page-cap-truncated snapshot never closes
-missing records. This is deliberately conservative.
+Devpost records are marked closed only after a successful, complete,
+non-empty listing snapshot. A failed request, an empty upstream response or a
+page-cap-truncated snapshot never closes missing records. This is deliberately
+conservative.
 
 ## Manual / operator-reviewed sources
 

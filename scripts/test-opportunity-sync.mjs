@@ -5,6 +5,7 @@ import { SCHEMA } from "../src/schema.ts";
 import { makeSql } from "./do-sql.mjs";
 import { registerOpportunitySyncRoutes } from "../src/opportunity-sync-routes.ts";
 import { evaluateEligibility } from "../src/hackathons.ts";
+import { ingestDevpost } from "../src/devpost.ts";
 import { DEFAULT_PROFILE } from "../src/profile.ts";
 
 const db = new DatabaseSync(":memory:");
@@ -81,5 +82,49 @@ const restricted = evaluateEligibility(
 );
 assert.equal(restricted.eligible, false);
 assert.equal(restricted.status, "ineligible");
+
+
+const staleId = "hack-devpost-stale";
+sql.exec(
+  `INSERT INTO hackathons
+    (id, name, platform, url, eligibility_json, status, notes, created_at, updated_at)
+   VALUES (?, ?, 'devpost', ?, '{}', 'open', ?, ?, ?)`,
+  staleId, "Stale opportunity", "https://devpost.com/hackathons/stale",
+  JSON.stringify({ source: "devpost-api" }), clock, clock
+).toArray();
+const currentItem = {
+  id: 991234,
+  title: "Current opportunity",
+  url: "https://devpost.com/hackathons/current-opportunity",
+  open_state: "open",
+  prize_amount: "$1,000",
+  displayed_location: { location: "Online" },
+  prizes_counts: "$1,000",
+  time_left_to_submission: 72,
+  featured: false,
+  themes: [],
+  registrations_count: 10,
+  organization_name: "Test sponsor",
+  invite_only: false,
+  eligibility_requirement_invite_only_description: "",
+  winners_announced: false,
+  submission_period_dates: "Jan 05 - Jan 20, 2027",
+};
+let page = 0;
+const devpostResult = await ingestDevpost(sql, {
+  pages: 2,
+  fetchImpl: async () => {
+    page++;
+    return new Response(JSON.stringify({ hackathons: page === 1 ? [currentItem] : [] }), {
+      status: 200,
+      headers: { "Content-Type": "application/json" },
+    });
+  },
+});
+assert.equal(devpostResult.endpoint_ok, true);
+assert.equal(devpostResult.imported, 1);
+assert.equal(devpostResult.reconciled_closed, 1);
+assert.equal(sql.exec("SELECT status FROM hackathons WHERE id = ?", staleId).one().status, "closed");
+assert.equal(sql.exec("SELECT status FROM hackathons WHERE id = ?", "hack-devpost-991234").one().status, "open");
 
 console.log("Opportunity sync and eligibility stability checks passed.");

@@ -56,6 +56,8 @@ export interface EligibilityRules {
 
 export interface EligibilityResult {
   eligible: boolean;
+  status: "eligible" | "ineligible" | "needs_review";
+  review_required: boolean;
   reasons: string[];
   qualification_path: string;   // e.g. "eligible via EU citizenship (Italy)"
 }
@@ -135,9 +137,20 @@ export function evaluateEligibility(
   }
 
   // Location/identity checks
-  const type = rules.eligibility_type || "unrestricted";
+  const type = rules.eligibility_type || "unknown";
+  let reviewRequired = false;
 
-  if (type !== "unrestricted") {
+  // Invite-only and unclassified records cannot be called eligible merely
+  // because the importer lacks enough data to evaluate them.
+  if (type === "invite_only") {
+    reviewRequired = true;
+    reasons.push("Invitation required; verify that you have an invitation before treating this opportunity as eligible");
+  } else if (!["unrestricted", "citizenship", "residency", "any"].includes(type)) {
+    reviewRequired = true;
+    reasons.push("Eligibility rules are incomplete or unsupported; manual verification required");
+  }
+
+  if (["citizenship", "residency", "any"].includes(type)) {
     const allowedCitizenships = new Set(rules.citizenships || []);
     const allowedResidencies = new Set(rules.residencies || []);
     // Expand regions into country codes
@@ -222,15 +235,22 @@ export function evaluateEligibility(
 
   // Free-text caveat
   if (rules.other) {
+    reviewRequired = true;
     reasons.push(rules.other);
   }
 
+  const status = reviewRequired
+    ? "needs_review"
+    : reasons.length > 0 ? "ineligible" : "eligible";
   const qualificationPath = paths.length > 0
     ? `eligible via ${paths[0]}`
+    : reviewRequired ? "manual eligibility review required"
     : reasons.length === 0 ? "eligible (no restrictions)" : "not eligible";
 
   return {
-    eligible: reasons.length === 0,
+    eligible: status === "eligible",
+    status,
+    review_required: reviewRequired,
     reasons,
     qualification_path: qualificationPath,
   };

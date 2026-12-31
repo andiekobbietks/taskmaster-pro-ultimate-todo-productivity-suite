@@ -141,4 +141,23 @@ assert.equal(devpostResult.reconciled_closed, 1);
 assert.equal(sql.exec("SELECT status FROM hackathons WHERE id = ?", staleId).one().status, "closed");
 assert.equal(sql.exec("SELECT status FROM hackathons WHERE id = ?", "hack-devpost-991234").one().status, "open");
 
+const emptyStaleId = "hack-devpost-empty-snapshot";
+sql.exec(
+  `INSERT INTO hackathons
+    (id, name, platform, url, eligibility_json, status, notes, created_at, updated_at)
+   VALUES (?, ?, 'devpost', ?, '{}', 'open', ?, ?, ?)`,
+  emptyStaleId, "Keep on empty snapshot", "https://devpost.com/hackathons/keep",
+  JSON.stringify({ source: "devpost-api" }), clock, clock
+).toArray();
+const emptyResult = await ingestDevpost(sql, {
+  pages: 2,
+  fetchImpl: async () => new Response(JSON.stringify({ hackathons: [] }), {
+    status: 200,
+    headers: { "Content-Type": "application/json" },
+  }),
+});
+assert.equal(emptyResult.endpoint_ok, true);
+assert.equal(emptyResult.reconciled_closed, 0);
+assert.equal(sql.exec("SELECT status FROM hackathons WHERE id = ?", emptyStaleId).one().status, "open");
+
 console.log("Opportunity sync and eligibility stability checks passed.");

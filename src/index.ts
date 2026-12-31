@@ -12,6 +12,7 @@ import { registerFeedRoutes } from "./feed-routes";
 import { registerDevpostRoutes } from "./devpost-routes";
 import { registerMlhRoutes } from "./mlh-routes";
 import { registerHackerEarthRoutes } from "./hackerearth-routes";
+import { registerOpportunitySyncRoutes } from "./opportunity-sync-routes";
 import { registerCalendarRoutes } from "./calendar-routes";
 import { registerPushRoutes } from "./push-routes";
 import { registerDigestRoutes } from "./digest-routes";
@@ -342,6 +343,7 @@ export class App extends DurableObject {
     registerDevpostRoutes(this.app, this.ctx.storage.sql);
     registerMlhRoutes(this.app, this.ctx.storage.sql);
     registerHackerEarthRoutes(this.app, this.ctx.storage.sql);
+    registerOpportunitySyncRoutes(this.app, this.ctx.storage.sql);
     registerCalendarRoutes(this.app, this.ctx.storage.sql);
     registerPushRoutes(this.app, this.ctx.storage.sql, this.env);
 
@@ -560,6 +562,25 @@ const worker = {
       // A failed poll must not take the Worker down. The next hour tries
       // again, and the Settings screen shows the error from the route.
       console.error("scheduled mail fetch failed:", err);
+    }
+
+    // Refresh competition sources through the same authenticated route used
+    // by a manual sync. The route records per-source outcomes and prevents
+    // overlapping runs; a failed upstream never blocks the other sources.
+    try {
+      const result = await env.APP.get(id).fetch(
+        new Request("https://internal/api/opportunities/sync", {
+          method: "POST",
+          headers: env.API_TOKEN ? { Authorization: `Bearer ${env.API_TOKEN}` } : {},
+        })
+      );
+      if (result.status >= 400) {
+        console.error("scheduled opportunity sync failed:", result.status);
+      } else if (result.status === 207) {
+        console.warn("scheduled opportunity sync completed with degraded sources");
+      }
+    } catch (err) {
+      console.error("scheduled opportunity sync failed:", err);
     }
 
     // The daily digest, in the reader's own time zone. The cron ticks

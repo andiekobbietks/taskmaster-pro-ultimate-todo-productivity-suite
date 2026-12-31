@@ -3,7 +3,7 @@
  *
  * POST /api/mlh/import pulls MLH season events from the embedded JSON in
  * mlh.io/seasons/2026/events into the competitions table. Idempotent: a
- * second import updates its own rows rather than duplicating them.
+ * second import updates its own rows rather than duplicating them. The default season follows the current UTC year.
  */
 
 import { Hono } from "hono";
@@ -17,7 +17,7 @@ export function registerMlhRoutes(app: Hono, sql: any): void {
     } catch {
       body = {};
     }
-    const season = String(body?.season || "2026").replace(/[^0-9]/g, "");
+    const season = String(body?.season || new Date().getUTCFullYear()).replace(/[^0-9]/g, "");
     const result = await ingestMlh(sql, { season });
     return c.json(result, result.endpoint_ok ? 200 : 502);
   });
@@ -26,7 +26,7 @@ export function registerMlhRoutes(app: Hono, sql: any): void {
     c.json({
       method: "POST",
       body: { season: "optional, e.g. 2026" },
-      source: "https://mlh.io/seasons/2026/events",
+      source: "https://mlh.io/seasons/{year}/events",
       note:
         "Parses the inline JSON blob embedded in the MLH season page. " +
         "No API key is required, but the page shape can change.",
